@@ -127,6 +127,10 @@
   --lh: calc(1em * 1.75);
   --shift-y: calc(0.5 * (var(--bullet-size) - var(--lh)));
   transform: translateY(var(--shift-y));
+  /* The first child's top margin collapses out of the <li> (which has no
+     top padding), so `li + li { margin-top: 0 }` can't kill it: it reopens
+     a gap between steps that the guideline can't cross. Keep it inside. */
+  margin-top: 0;
   margin-bottom: var(--shift-y);
 }
 .sl-steps > li > :first-child:where(h1, h2, h3, h4, h5, h6) {
